@@ -432,17 +432,18 @@
     });
   }
 
-  function bindActions(root) {
-    const shareBtn = $("shareBtn");
-    if (shareBtn) shareBtn.addEventListener("click", shareResult);
-    const sc1 = $("shareCardBtn");
-    if (sc1) sc1.addEventListener("click", downloadCard);
-    const copyBtn = $("copyBtn");
-    if (copyBtn) copyBtn.addEventListener("click", copyReport);
-    const sc2 = $("shareCardBtn2");
-    if (sc2) sc2.addEventListener("click", downloadCard);
-    const ob = $("copyOrderBtn");
-    if (ob) ob.addEventListener("click", function () {
+  function on(el, fn) {
+    if (!el || el.dataset.ftBound === "1") return;
+    el.dataset.ftBound = "1";
+    el.addEventListener("click", fn);
+  }
+
+  function bindActions() {
+    on($("shareBtn"), shareResult);
+    on($("shareCardBtn"), downloadCard);
+    on($("copyBtn"), copyReport);
+    on($("shareCardBtn2"), downloadCard);
+    on($("copyOrderBtn"), function () {
       const rec = window.FT_PRO && window.FT_PRO.purchase && window.FT_PRO.purchase();
       const id = rec && rec.orderId;
       if (!id) return;
@@ -472,7 +473,7 @@
         paidHTML: paidHTML
       });
     }
-    bindActions(R);
+    bindActions();
     animateBars(R);
     sync();
   }
@@ -766,6 +767,7 @@
 
   window.FT_APP = {
     render: render,
+    bindPaid: bindActions,
     plainReport: plainReport,
     copyReport: copyReport,
     share: shareResult,

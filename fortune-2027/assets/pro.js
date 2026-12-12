@@ -295,6 +295,9 @@
       host.innerHTML = lockHTML(A);
       mount();
     }
+    if (window.FT_APP && typeof window.FT_APP.bindPaid === "function") {
+      try { window.FT_APP.bindPaid(); } catch (e) {}
+    }
     sync();
   }
 
