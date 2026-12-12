@@ -98,7 +98,7 @@
     const u = P().ui;
     const names = u.monthNames;
     const lines = A.months.slice(0, 6).map(function (m) {
-      const lucky = m.lucky.length ? m.lucky.slice(0, 2).map(function (d) { return d + "일"; }).join(", ") : u.none;
+      const lucky = m.lucky.length ? m.lucky.slice(0, 2).map(function (d) { return d + (u.d || ""); }).join(", ") : u.none;
       return names[m.i - 1] + " · " + m.score + u.score + " · " + u.luckyDays + " " + lucky;
     });
     return '<div class="blur"><div class="blur-in">' +

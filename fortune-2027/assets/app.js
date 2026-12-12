@@ -224,7 +224,7 @@
       A.pillars.map(function (p) {
         const tg = p.pos === "일" ? tgName("일간") : tgName(p.ztg);
         return '<div class="pil' + (p.pos === "일" ? " me" : "") + '">' +
-          '<div class="pos">' + esc(p.pos) + '</div>' +
+          '<div class="pos">' + esc((u.pos || {})[p.pos] || p.pos) + '</div>' +
           '<div class="gz">' + esc(p.gan + p.zhi) + '</div>' +
           '<div class="tg">' + esc(tg) + '</div></div>';
       }).join("") +
@@ -238,7 +238,8 @@
     const tg = tgOf(A);
     const dm = dmOf(A);
     const sa = P().strengthAdvice[A.strength];
-    const lead = fmt(u.leadTpl, { nick: dm.nick, theme: tg.t }) + " " + sa.b;
+    const themeText = state.lang === "en" ? tg.t.charAt(0).toLowerCase() + tg.t.slice(1) : tg.t;
+    const lead = fmt(u.leadTpl, { nick: dm.nick, theme: themeText }) + " " + sa.b;
     const kws = (P().keywordsPool[A.yearTengod] || []).slice(0, 3);
     return '<div class="card headline">' +
       '<span class="tag">' + esc(u.freeTag) + '</span>' +
@@ -275,7 +276,7 @@
   }
 
   function halfLevel(score) {
-    return score >= 75 ? "high" : score >= 60 ? "mid" : score >= 48 ? "care" : "low";
+    return score >= 72 ? "high" : score >= 58 ? "mid" : score >= 46 ? "care" : "low";
   }
 
   function halvesHTML(A) {
@@ -328,8 +329,8 @@
       '<h3><span class="ico">📅</span>' + esc(u.monthsTitle) + '</h3>' +
       '<p class="sub">' + esc(u.monthsSub) + '</p>' +
       '<div class="months">' + A.months.map(function (m) {
-        const lucky = m.lucky.length ? m.lucky.map(function (d) { return d + "일"; }).join(", ") : u.none;
-        const care = m.care.length ? m.care.map(function (d) { return d + "일"; }).join(", ") : u.none;
+        const lucky = m.lucky.length ? m.lucky.map(function (d) { return d + (u.d || ""); }).join(", ") : u.none;
+        const care = m.care.length ? m.care.map(function (d) { return d + (u.d || ""); }).join(", ") : u.none;
         return '<div class="month ' + m.lv.k + '">' +
           '<div class="mh"><b>' + esc(monthName(m.i)) + '</b><span class="gz">' + esc(m.gz) + '</span>' +
           '<span class="lv lv-' + m.lv.k + '">' + esc(lvName(m.lv.k)) + " " + m.score + '</span></div>' +

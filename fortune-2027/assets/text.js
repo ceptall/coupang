@@ -78,6 +78,7 @@ window.FT_TEXT = {
       disclaimer: "이 리포트는 전통 명리 계산을 바탕으로 만든 재미·참고용 콘텐츠입니다. 의료·투자·법률 판단의 근거로 쓰지 마세요.",
       footer: "ceptall · 2027 정미년 신년운세",
       reportOf: "{date}생 · {gender}",
+      pos: { 년: "년", 월: "월", 일: "일", 시: "시" },
       monthNames: ["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"],
       hours: ["자시 (23:00~00:59)","축시 (01:00~02:59)","인시 (03:00~04:59)","묘시 (05:00~06:59)","진시 (07:00~08:59)","사시 (09:00~10:59)","오시 (11:00~12:59)","미시 (13:00~14:59)","신시 (15:00~16:59)","유시 (17:00~18:59)","술시 (19:00~20:59)","해시 (21:00~22:59)"],
       focuses: { money: "재물", career: "이직·사업", love: "연애·결혼", health: "건강·학업" }
@@ -299,6 +300,7 @@ window.FT_TEXT = {
       disclaimer: "This report is entertainment built on traditional Korean saju calculation. Please don't use it as the basis for medical, investment or legal decisions.",
       footer: "ceptall · 2027 New Year Fortune",
       reportOf: "Born {date} · {gender}",
+      pos: { 년: "Year", 월: "Month", 일: "Day", 시: "Hour" },
       monthNames: ["January","February","March","April","May","June","July","August","September","October","November","December"],
       hours: ["23:00–00:59","01:00–02:59","03:00–04:59","05:00–06:59","07:00–08:59","09:00–10:59","11:00–12:59","13:00–14:59","15:00–16:59","17:00–18:59","19:00–20:59","21:00–22:59"],
       focuses: { money: "Money", career: "Career", love: "Love", health: "Health" }
