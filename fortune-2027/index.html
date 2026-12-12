@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>2027 정미년 신년운세 · 월별 리포트 | ceptall</title>
+  <meta name="description" content="생년월일로 보는 2027 정미년(붉은 양의 해) 신년운세. 1~12월 월별 운세와 재물·직장·연애·건강 심화 리포트." />
+  <meta name="theme-color" content="#0c1220" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 정미년 신년운세 · 월별 리포트" />
+  <meta property="og:description" content="태어난 날의 여덟 글자로 2027년 12달의 흐름을 미리 봅니다." />
+  <meta property="og:url" content="https://ceptall.github.io/fortune-2027/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://www.paypal.com" crossorigin />
+  <link rel="stylesheet" href="assets/style.css?v=1" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-top">
+        <span class="brand">ceptall</span>
+        <button class="lang" id="langBtn" type="button" aria-label="Language">EN</button>
+      </div>
+      <div class="hero-mark" aria-hidden="true">丁未</div>
+      <h1><span id="h1a">2027 정미년</span><em id="h1b">신년운세 · 월별 리포트</em></h1>
+      <p class="hero-sub" id="heroSub"></p>
+      <div class="badges" id="heroBadges"></div>
+    </header>
+
+    <main>
+      <section class="card form-card" id="formCard">
+        <h2 id="formTitle"></h2>
+        <p class="sub" id="formSub"></p>
+
+        <div class="seg seg-sm" id="calSeg" role="group">
+          <button type="button" data-cal="solar" class="on">양력</button>
+          <button type="button" data-cal="lunar">음력</button>
+        </div>
+
+        <div class="date-row">
+          <label class="date-field">
+            <span id="labY">년</span>
+            <select id="bY"></select>
+          </label>
+          <label class="date-field">
+            <span id="labM">월</span>
+            <select id="bM"></select>
+          </label>
+          <label class="date-field">
+            <span id="labD">일</span>
+            <select id="bD"></select>
+          </label>
+        </div>
+        <p class="hint" id="lunarNote" hidden></p>
+
+        <label class="field">
+          <span id="labHour">태어난 시간</span>
+          <select id="bT"></select>
+        </label>
+        <p class="hint" id="hourNote"></p>
+
+        <div class="field">
+          <span id="labGender">성별</span>
+          <div class="seg" id="genderSeg" role="group">
+            <button type="button" data-gender="male" class="on">남성</button>
+            <button type="button" data-gender="female">여성</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span id="labFocus">2027년 가장 집중하고 싶은 것</span>
+          <div class="chips" id="focusChips" role="group">
+            <button type="button" data-focus="money" class="chip on">재물</button>
+            <button type="button" data-focus="career" class="chip">이직·사업</button>
+            <button type="button" data-focus="love" class="chip">연애·결혼</button>
+            <button type="button" data-focus="health" class="chip">건강·학업</button>
+          </div>
+        </div>
+
+        <button class="cta" id="submitBtn" type="button"></button>
+        <p class="err" id="formErr" role="alert" aria-live="polite"></p>
+      </section>
+
+      <section id="result" hidden></section>
+    </main>
+
+    <footer class="foot">
+      <p id="footNote"></p>
+      <p class="foot-brand">ceptall · <a href="https://ceptall.co.kr/" target="_blank" rel="noopener">ceptall.co.kr</a></p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/lunar.js"></script>
+  <script src="assets/text.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/pro-config.js?v=1"></script>
+  <script src="assets/app.js?v=1"></script>
+  <script src="assets/pro.js?v=1"></script>
+</body>
+</html>
