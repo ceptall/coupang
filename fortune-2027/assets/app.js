@@ -276,7 +276,7 @@
   }
 
   function halfLevel(score) {
-    return score >= 72 ? "high" : score >= 58 ? "mid" : score >= 46 ? "care" : "low";
+    return score >= 68 ? "high" : score >= 56 ? "mid" : score >= 44 ? "care" : "low";
   }
 
   function halvesHTML(A) {
