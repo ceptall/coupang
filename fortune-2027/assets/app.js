@@ -515,7 +515,7 @@
       " / " + u.worstMonth + ": " + monthName(A.lucky.worstMonth));
     lines.push("");
     lines.push(u.disclaimer);
-    lines.push("https://ceptall.github.io/fortune-2027/");
+    lines.push("https://ceptall.co.kr/fortune-2027/");
     return lines.filter(function (l) { return l !== "" || true; }).join("\n");
   }
 
@@ -695,7 +695,7 @@
     const A = state.analysis;
     if (!A) return;
     const shareText = "2027 정미년 신년운세 · " + tgOf(A).t + " — ceptall";
-    const url = "https://ceptall.github.io/fortune-2027/";
+    const url = "https://ceptall.co.kr/fortune-2027/";
     try {
       if (navigator.share) {
         let files = [];

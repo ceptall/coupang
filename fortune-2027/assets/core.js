@@ -126,9 +126,9 @@
   }
 
   function levelOf(score) {
-    if (score >= 75) return { k: "high", idx: score >= 86 ? 2 : score >= 80 ? 1 : 0 };
-    if (score >= 60) return { k: "mid", idx: score >= 68 ? 2 : score >= 64 ? 1 : 0 };
-    if (score >= 48) return { k: "care", idx: score >= 54 ? 1 : 0 };
+    if (score >= 74) return { k: "high", idx: score >= 86 ? 2 : score >= 80 ? 1 : 0 };
+    if (score >= 58) return { k: "mid", idx: score >= 68 ? 2 : score >= 63 ? 1 : 0 };
+    if (score >= 45) return { k: "care", idx: score >= 52 ? 1 : 0 };
     return { k: "low", idx: 0 };
   }
 
