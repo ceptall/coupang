@@ -216,7 +216,8 @@ select:focus { outline: none; border-color: rgba(217,184,120,.55); box-shadow: 0
   background: linear-gradient(90deg, #a8814a, var(--gold) 60%, #f0dda9);
   transition: width .9s cubic-bezier(.2,.8,.2,1);
 }
-.gauge.is-score .bar i { background: linear-gradient(90deg, #8d2f3f, #c8564e 55%, #e8a05f); }
+.gauge.is-score .bar { height: 11px; }
+.gauge.is-score .bar i { background: linear-gradient(90deg, #a3782f, #e8cd8f 55%, #fff2cd); box-shadow: 0 0 12px rgba(217,184,120,.35); }
 
 .elbars { display: grid; gap: 8px; }
 .elbar { display: grid; grid-template-columns: 44px 1fr 38px; gap: 8px; align-items: center; font-size: 12px; }
