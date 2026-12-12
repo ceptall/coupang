@@ -40,7 +40,7 @@
   function elFull(k) { return (P().el[k] || {}).full || k; }
   function tgName(k) { return (P().tgNames || {})[k] || k; }
   function lvName(k) { return (P().lv || {})[k] || k; }
-  function dmOf(A) { return P().daymasters[A.dayGan] || { n: A.dayGan, h: "", nick: "", desc: "", light: "", shadow: "" }; }
+  function dmOf(A) { return P().daymasters[A.ganKey || A.dayGan] || { n: A.dayGan, h: A.dayGan, nick: "", desc: "", light: "", shadow: "" }; }
   function tgOf(A) { return P().tengod[A.yearTengod] || P().tengod.비견; }
   function monthName(i) { return P().ui.monthNames[i - 1]; }
   function monthAdvice(m) {
@@ -274,20 +274,25 @@
       '</div>';
   }
 
+  function halfLevel(score) {
+    return score >= 75 ? "high" : score >= 60 ? "mid" : score >= 48 ? "care" : "low";
+  }
+
   function halvesHTML(A) {
     const u = P().ui, H = P().halves;
     const bestM = A.months[A.bestMonth - 1];
     const worstM = A.months[A.worstMonth - 1];
     const dirKey = A.halves.dir === "up" ? "dirUp" : A.halves.dir === "down" ? "dirDown" : "dirSame";
+    const shapeKey = A.halves.dir === "up" ? "down" : A.halves.dir === "down" ? "up" : "same";
     return '<div class="card">' +
       '<h3><span class="ico">⚖️</span>' + esc(H.title) + '</h3>' +
       '<div class="halves">' +
       '<div class="half"><h4>' + esc(u.upper) + '</h4><div class="sc">' + A.halves.first + '<small>' + esc(u.score) + '</small></div>' +
-      '<p>' + esc(P().halvesText[A.halves.dir]) + '</p></div>' +
+      '<p>' + esc(lvName(halfLevel(A.halves.first))) + '</p></div>' +
       '<div class="half"><h4>' + esc(u.lower) + '</h4><div class="sc">' + A.halves.second + '<small>' + esc(u.score) + '</small></div>' +
-      '<p>' + esc(P().halvesText[A.halves.dir]) + '</p></div>' +
+      '<p>' + esc(lvName(halfLevel(A.halves.second))) + '</p></div>' +
       '</div>' +
-      '<p class="note-line">' + fmt(H.avg, { a: A.halves.first, b: A.halves.second, dir: H[dirKey] }) + '</p>' +
+      '<p class="note-line">' + fmt(H.avg, { a: A.halves.first, b: A.halves.second, dir: H[dirKey] }) + " " + esc(P().halvesText[shapeKey]) + '</p>' +
       '<p class="note-line">' + esc(H.best.split("{m}")[0]) + '<b>' + esc(monthName(bestM.i)) + '</b>' + esc(H.best.split("{m}")[1].split("{advice}")[0]) + esc(monthAdvice(bestM)) + '</p>' +
       '<p class="note-line">' + esc(H.care.split("{m}")[0]) + '<b>' + esc(monthName(worstM.i)) + '</b>' + esc(H.care.split("{m}")[1].split("{advice}")[0]) + esc(monthAdvice(worstM)) + '</p>' +
       '</div>';

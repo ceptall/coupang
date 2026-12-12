@@ -6,6 +6,7 @@
   "use strict";
 
   const GAN = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  const GAN_KEY = { 甲: "갑", 乙: "을", 丙: "병", 丁: "정", 戊: "무", 己: "기", 庚: "경", 辛: "신", 壬: "임", 癸: "계" };
   const ZHI = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
   const GAN_EL = { 甲: "wood", 乙: "wood", 丙: "fire", 丁: "fire", 戊: "earth", 己: "earth", 庚: "metal", 辛: "metal", 壬: "water", 癸: "water" };
   const GAN_YANG = { 甲: 1, 乙: 0, 丙: 1, 丁: 0, 戊: 1, 己: 0, 庚: 1, 辛: 0, 壬: 1, 癸: 0 };
@@ -322,10 +323,11 @@
     const yearIdx = GAN.indexOf(dayGan);
     A.daymaster = {
       gan: dayGan,
-      key: yearIdx >= 0 ? GAN[yearIdx] : "",
+      key: GAN_KEY[dayGan] || "",
       hanja: dayGan,
       yang: GAN_YANG[dayGan] === 1
     };
+    A.ganKey = GAN_KEY[dayGan] || "";
     A.animal = yearZhi;
     A.pillars = pillars;
     A.solar = {

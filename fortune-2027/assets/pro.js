@@ -97,14 +97,12 @@
   function blurPreview(A) {
     const u = P().ui;
     const names = u.monthNames;
-    const lines = A.months.slice(0, 4).map(function (m) {
+    const lines = A.months.slice(0, 6).map(function (m) {
       const lucky = m.lucky.length ? m.lucky.slice(0, 2).map(function (d) { return d + "일"; }).join(", ") : u.none;
       return names[m.i - 1] + " · " + m.score + u.score + " · " + u.luckyDays + " " + lucky;
     });
     return '<div class="blur"><div class="blur-in">' +
       lines.map(function (l) { return "<div>" + esc(l) + "</div>"; }).join("") +
-      "<div>" + esc(names[4]) + " · 82" + esc(u.score) + " · " + esc(u.luckyDays) + " 7일, 19일</div>" +
-      "<div>" + esc(names[5]) + " · 74" + esc(u.score) + " · " + esc(u.luckyDays) + " 3일, 24일</div>" +
       '</div><span class="blur-tag">' + esc(P().pay.previewTag) + '</span></div>';
   }
 
