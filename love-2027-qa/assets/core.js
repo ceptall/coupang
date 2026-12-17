@@ -356,7 +356,6 @@
 
     let raw = 50 + gRel.v + zDay.v * 0.9 + zYear.v * 0.6 + comp.v + (yearScore - 55) * 0.34;
     if (gRel.k === "same" && zDay.k === "same") raw -= 3;
-    const score = clamp(round(raw), 40, 96);
 
     /* 게이지 */
     const yangGap = Math.abs(pa.yangRatio - pb.yangRatio) * 100;
@@ -366,6 +365,9 @@
     gauge.real = clamp(round(55 + ((pa.money + pb.money) / 2 - 60) * 0.85 + comp.v * 0.5 + gRel.v * 0.3 + (zYear.v > 0 ? 2 : 0)), 34, 97);
     gauge.pace = clamp(round(70 - yangGap * 0.9 - (gRel.k === "chong" ? 8 : 0) - (zDay.k === "chong" ? 5 : 0) + (zDay.v > 0 ? 4 : 0) + (gRel.k === "same" ? 3 : 0)), 30, 95);
     gauge.lasting = clamp(round(48 + zDay.v * 1.5 + zYear.v * 1.05 + comp.v * 0.8 + (yearScore - 55) * 0.3 - (zDay.k === "xing" || zDay.k === "pa" || zDay.k === "hai" ? 6 : 0) + (gRel.k === "hap" ? 3 : 0)), 28, 97);
+
+    const gaugeAvg = (gauge.emotion + gauge.talk + gauge.real + gauge.pace + gauge.lasting) / 5;
+    const score = clamp(round(raw * 0.62 + gaugeAvg * 0.38), 40, 96);
 
     const sig = {
       ganHap: gRel.k === "hap",

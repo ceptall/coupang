@@ -541,7 +541,7 @@
   function evKeyGan(k) {
     if (k === "hap") return "hap";
     if (k === "chong") return "chong";
-    if (k === "a2b" || k === "b2a") return "half";
+    if (k === "a2b" || k === "b2a") return "flow";
     if (k === "akeb" || k === "bkea") return "bump";
     return "plain";
   }
@@ -552,9 +552,10 @@
     if (field === "love") key = evKey(A.rels.zhiDay.k);
     else if (field === "talk") key = evKeyGan(A.rels.gan.k);
     else if (field === "real") key = evKey(A.rels.zhiYear.k);
-    else key = A.yearScore >= 68 ? "half" : (A.rels.zhiYear.v < 0 || A.rels.zhiDay.v < 0 ? "bump" : "plain");
+    else key = "plain";
     return fmt(evT, {
       a: nameA(A), b: nameB(A),
+      yearWord: P().evYear[A.yearScore >= 68 ? "high" : A.yearScore >= 55 ? "mid" : "low"],
       z1: A.a.dayZhi, z2: A.b.dayZhi, g1: A.a.dayGan, g2: A.b.dayGan,
       y1: animalName(A.a.yearZhi), y2: animalName(A.b.yearZhi),
       ev: P().evPhrase[key]

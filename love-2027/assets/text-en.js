@@ -311,14 +311,17 @@ window.FT_TEXT_EN = {
     half: "a shared direction",
     chong: "a meeting that adjusts by bumping",
     bump: "a closeness that scratches the same spot",
-    plain: "a plain, steady line"
+    plain: "a plain, steady line",
+    flow: "a nourishing exchange"
   },
+
+  evYear: { high: "a gentle", mid: "a moderate", low: "a choppy" },
 
   evByField: {
     love: "Day branches {z1}·{z2}: {ev}.",
     talk: "Day stems {g1}·{g2}: {ev}.",
     real: "Birth animals {y1}·{y2}: {ev}.",
-    long: "Eight characters plus the 2027 year: {ev}."
+    long: "Eight characters crossed with the 2027 year: {yearWord} current."
   },
 
   evTpl: "Day branches {z1}·{z2} and day stems {g1}·{g2}: {ev}.",
