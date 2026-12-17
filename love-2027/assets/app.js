@@ -55,6 +55,35 @@
   }
   function tone(v) { return v > 0 ? "good" : v < 0 ? "bad" : "flat"; }
 
+  /* 이름 뒤 조사(이/가, 은/는, 을/를, 와/과)를 받침에 맞춰 고친다 */
+  function hasBatchim(ch) {
+    if (!ch) return false;
+    const code = ch.charCodeAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 !== 0;
+    if (/[0-9]/.test(ch)) return true;
+    return false;
+  }
+  function josaOf(name, pair) {
+    const b = hasBatchim(String(name || "").slice(-1));
+    if (pair === "가") return b ? "이" : "가";
+    if (pair === "는") return b ? "은" : "는";
+    if (pair === "를") return b ? "을" : "를";
+    if (pair === "와") return b ? "과" : "와";
+    return "";
+  }
+  function escapeRe(t) { return String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function fixJosa(text, names) {
+    if (state.lang !== "ko") return text;
+    (names || []).forEach(function (n) {
+      if (!n || n.length < 1) return;
+      const re = escapeRe(n);
+      ["가", "는", "를", "와"].forEach(function (pair) {
+        text = text.replace(new RegExp(re + pair, "g"), n + josaOf(n, pair));
+      });
+    });
+    return text;
+  }
+
   function toast(msg) {
     const el = $("toast");
     if (!el) return;
@@ -620,10 +649,11 @@
     const R = $("result");
     if (!R) return;
     R.hidden = false;
-    R.innerHTML = coupleHTML(A) + headlineHTML(A) + relNoteHTML(A) + gaugesHTML(A) + relsHTML(A) + compHTML(A) + whosHTML(A) +
+    const html = coupleHTML(A) + headlineHTML(A) + relNoteHTML(A) + gaugesHTML(A) + relsHTML(A) + compHTML(A) + whosHTML(A) +
       actionsHTML() + bannerHTML() +
       '<div id="paidZone"></div>' +
       '<p class="fine">' + esc(P().ui.disclaimer) + '</p>';
+    R.innerHTML = fixJosa(html, [nameA(A), nameB(A)]);
 
     if (window.FT_PRO && typeof window.FT_PRO.render === "function") {
       window.FT_PRO.render(A, $("paidZone"), { paidHTML: paidHTML });
@@ -701,7 +731,7 @@
     lines.push("");
     lines.push(u.disclaimer);
     lines.push("https://ceptall.co.kr/love-2027/");
-    return lines.join("\n");
+    return fixJosa(lines.join("\n"), [nameA(A), nameB(A)]);
   }
 
   function copyText(text, done) {
