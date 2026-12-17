@@ -314,6 +314,13 @@ window.FT_TEXT_EN = {
 
   evTpl: "Day branches {z1}·{z2} and day stems {g1}·{g2}: {ev}.",
 
+  relNote: {
+    crush: { t: "Crushing · before it has a name", d: "This is the time to read the temperature, not to demand certainty. The chart shows whether the pull can last and where you two drift apart." },
+    couple: { t: "Dating · walking side by side", d: "This reading looks at whether you can move at the same speed, and where conflict starts." },
+    married: { t: "Married · sharing a daily life", d: "Read mainly through daily rhythm, money, and the distance between your two families." },
+    friend: { t: "Friends · the long-running kind", d: "This is read as a lasting friendship or working bond, not romance. The conflict triggers are especially useful at work." }
+  },
+
   headline: {
     tpl: "{a}'s {nickA} and {b}'s {nickB}. The temperature you made together is {score}. {lead}",
     high: "Your eight characters sit where each receives the other well. Words do not need to be long for the meaning to land first.",

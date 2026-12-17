@@ -316,6 +316,14 @@
       '</div></div>';
   }
 
+  function relNoteHTML(A) {
+    const note = (P().relNote || {})[A.rel];
+    if (!note) return "";
+    return '<div class="card relnote">' +
+      '<b>' + esc(note.t) + '</b>' +
+      '<p>' + esc(note.d) + '</p></div>';
+  }
+
   function gaugeHTML(label, score, desc, cls) {
     return '<div class="gauge' + (cls ? " " + cls : "") + '">' +
       '<div class="row"><b>' + esc(label) + '</b><em>' + score + (P().ui.score) + '</em></div>' +
@@ -385,7 +393,6 @@
     return '<div class="card">' +
       '<h3><span class="ico">🌿</span>' + esc(u.compTitle) + '</h3>' +
       '<p class="sub">' + esc(u.compSub) + '</p>' +
-      '<p class="note-line">' + esc(C.lead) + '</p>' +
       items.map(function (t) { return '<p class="note-line">' + esc(t) + '</p>'; }).join("") +
       elBarsHTML(A) + '</div>';
   }
@@ -593,7 +600,7 @@
     const R = $("result");
     if (!R) return;
     R.hidden = false;
-    R.innerHTML = coupleHTML(A) + headlineHTML(A) + gaugesHTML(A) + relsHTML(A) + compHTML(A) + whosHTML(A) +
+    R.innerHTML = coupleHTML(A) + headlineHTML(A) + relNoteHTML(A) + gaugesHTML(A) + relsHTML(A) + compHTML(A) + whosHTML(A) +
       actionsHTML() + bannerHTML() +
       '<div id="paidZone"></div>' +
       '<p class="fine">' + esc(P().ui.disclaimer) + '</p>';
