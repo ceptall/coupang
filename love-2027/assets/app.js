@@ -56,8 +56,15 @@
   function tone(v) { return v > 0 ? "good" : v < 0 ? "bad" : "flat"; }
 
   /* 이름 뒤 조사(이/가, 은/는, 을/를, 와/과)를 받침에 맞춰 고친다 */
+  const HANJA_BATCHIM = {
+    "甲": true, "乙": true, "丙": true, "丁": true, "戊": false, "己": false,
+    "庚": true, "辛": true, "壬": true, "癸": false,
+    "子": false, "丑": true, "寅": true, "卯": false, "辰": true, "巳": false,
+    "午": false, "未": false, "申": true, "酉": false, "戌": true, "亥": false
+  };
   function hasBatchim(ch) {
     if (!ch) return false;
+    if (Object.prototype.hasOwnProperty.call(HANJA_BATCHIM, ch)) return HANJA_BATCHIM[ch];
     const code = ch.charCodeAt(0);
     if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 !== 0;
     if (/[0-9]/.test(ch)) return true;
@@ -72,6 +79,15 @@
     return "";
   }
   function escapeRe(t) { return String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function fixRo(text, chars) {
+    if (state.lang !== "ko") return text;
+    (chars || []).forEach(function (ch) {
+      if (!ch) return;
+      const re = escapeRe(ch);
+      text = text.replace(new RegExp(re + "로", "g"), ch + (hasBatchim(ch) ? "으로" : "로"));
+    });
+    return text;
+  }
   function fixJosa(text, names) {
     if (state.lang !== "ko") return text;
     (names || []).forEach(function (n) {
@@ -654,7 +670,7 @@
       actionsHTML() + bannerHTML() +
       '<div id="paidZone"></div>' +
       '<p class="fine">' + esc(P().ui.disclaimer) + '</p>';
-    R.innerHTML = fixJosa(html, [nameA(A), nameB(A)]);
+    R.innerHTML = fixRo(fixJosa(html, [nameA(A), nameB(A)]), [A.a.dayGan, A.b.dayGan]);
 
     if (window.FT_PRO && typeof window.FT_PRO.render === "function") {
       window.FT_PRO.render(A, $("paidZone"), { paidHTML: paidHTML });
@@ -732,7 +748,7 @@
     lines.push("");
     lines.push(u.disclaimer);
     lines.push("https://ceptall.co.kr/love-2027/");
-    return fixJosa(lines.join("\n"), [nameA(A), nameB(A)]);
+    return fixRo(fixJosa(lines.join("\n"), [nameA(A), nameB(A)]), [A.a.dayGan, A.b.dayGan]);
   }
 
   function copyText(text, done) {
