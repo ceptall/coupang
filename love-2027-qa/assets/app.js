@@ -41,7 +41,8 @@
   function nameB(A) { return A.b.name || P().ui.partnerTag; }
   function dmOf(p) { return P().daymasters[p.ganKey || p.dayGan] || { n: p.dayGan, h: p.dayGan, nick: "", outer: "", inner: "", love: "", shadow: "", tip: "" }; }
   function monthAdvice(m) {
-    const pack = P().months[m.lv.k] || P().months.mid;
+    const key = m.best ? "high" : m.care ? "care" : m.lv.k;
+    const pack = P().months[key] || P().months.mid;
     return fmt(pack[Math.min(m.adviceIdx || 0, pack.length - 1)], { m: monthName(m.i) });
   }
   function bandOf(score) { return score >= 70 ? "high" : score >= 52 ? "mid" : "low"; }
@@ -352,7 +353,7 @@
 
   function relsHTML(A) {
     const u = P().ui, R = A.rels, T = P().relTpl;
-    const vars = { g1: A.a.dayGan, g2: A.b.dayGan, z1: A.a.dayZhi, z2: A.b.dayZhi, y1: animalName(A.a.yearZhi), y2: animalName(A.b.yearZhi) };
+    const vars = { a: nameA(A), b: nameB(A), g1: A.a.dayGan, g2: A.b.dayGan, z1: A.a.dayZhi, z2: A.b.dayZhi, y1: animalName(A.a.yearZhi), y2: animalName(A.b.yearZhi) };
     const rows = [];
     rows.push(relRow(u.relNames.gan, fmt(T.gan[R.gan.k] || T.gan.none, vars), R.gan.v, P().relShort[R.gan.k]));
     rows.push(relRow(u.relNames.zhiDay, fmt(T.zhi[R.zhiDay.k] || T.zhi.none, vars), R.zhiDay.v, P().relShort[R.zhiDay.k]));
@@ -508,13 +509,32 @@
       '</div>';
   }
 
+  function evKeyGan(k) {
+    if (k === "hap") return "hap";
+    if (k === "chong") return "chong";
+    if (k === "a2b" || k === "b2a") return "half";
+    if (k === "akeb" || k === "bkea") return "bump";
+    return "plain";
+  }
+
+  function evForField(A, field) {
+    const evT = (P().evByField || {})[field] || P().evTpl;
+    let key;
+    if (field === "love") key = evKey(A.rels.zhiDay.k);
+    else if (field === "talk") key = evKeyGan(A.rels.gan.k);
+    else if (field === "real") key = evKey(A.rels.zhiYear.k);
+    else key = A.yearScore >= 68 ? "half" : (A.rels.zhiYear.v < 0 || A.rels.zhiDay.v < 0 ? "bump" : "plain");
+    return fmt(evT, {
+      a: nameA(A), b: nameB(A),
+      z1: A.a.dayZhi, z2: A.b.dayZhi, g1: A.a.dayGan, g2: A.b.dayGan,
+      y1: animalName(A.a.yearZhi), y2: animalName(A.b.yearZhi),
+      ev: P().evPhrase[key]
+    });
+  }
+
   function reportsHTML(A) {
     const u = P().ui;
     const map = { love: A.gauge.emotion, talk: A.gauge.talk, real: A.gauge.real, long: A.gauge.lasting };
-    const ev = fmt(P().evTpl, {
-      z1: A.a.dayZhi, z2: A.b.dayZhi, g1: A.a.dayGan, g2: A.b.dayGan,
-      ev: P().evPhrase[evKey(A.rels.zhiDay.k)]
-    });
     return '<div class="card">' +
       '<h3><span class="ico">📜</span>' + esc(u.reportTitle) + '</h3>' +
       '<p class="sub">' + esc(u.reportSub) + '</p>' +
@@ -525,7 +545,7 @@
         return '<div class="fld">' +
           '<h4><span>' + R.ico + '</span>' + esc(R.t) + '<span class="sc">' + sc + esc(u.score) + '</span></h4>' +
           '<p>' + esc(R.band[band]) + '</p>' +
-          '<p class="ev">' + esc(ev) + '</p>' +
+          '<p class="ev">' + esc(evForField(A, k)) + '</p>' +
           '<div class="act">' + esc(R.act[band]) + '</div></div>';
       }).join("") + '</div>';
   }
@@ -628,7 +648,7 @@
     });
     lines.push("");
     lines.push("── " + u.relTitle + " ──");
-    const vars = { g1: A.a.dayGan, g2: A.b.dayGan, z1: A.a.dayZhi, z2: A.b.dayZhi, y1: animalName(A.a.yearZhi), y2: animalName(A.b.yearZhi) };
+    const vars = { a: nameA(A), b: nameB(A), g1: A.a.dayGan, g2: A.b.dayGan, z1: A.a.dayZhi, z2: A.b.dayZhi, y1: animalName(A.a.yearZhi), y2: animalName(A.b.yearZhi) };
     lines.push(fmt(P().relTpl.gan[A.rels.gan.k] || P().relTpl.gan.none, vars));
     lines.push(fmt(P().relTpl.zhi[A.rels.zhiDay.k] || P().relTpl.zhi.none, vars));
     lines.push(fmt(P().relTpl.year[A.rels.zhiYear.k] || P().relTpl.year.none, vars));

@@ -43,7 +43,7 @@ window.FT_TEXT_EN = {
     errSamePerson: "Both birth dates are the same. Please enter two different dates.",
 
     resultTag: "Free compatibility report",
-    totalLabel: "Chemist score",
+    totalLabel: "Compatibility",
     scoreUnit: "",
     scoreOf: "100",
     gaugeTitle: "Five kinds of chemistry",
@@ -132,6 +132,8 @@ window.FT_TEXT_EN = {
     metal: { n: "Metal", full: "Metal", color: "silver and white", dir: "west", trait: "the energy that draws clean lines and makes each other comfortable", place: "a museum, a quiet bar, a neat tasting-menu counter" },
     water: { n: "Water", full: "Water", color: "navy blue", dir: "north", trait: "the energy that reads the current and lets feeling seep in", place: "a riverside walk, water at night, a drive with no destination" }
   },
+
+  tgNames: { 비견: "Peer", 겁재: "Rival", 식신: "Output", 상관: "Expression", 편재: "Windfall", 정재: "Earnings", 편관: "Pressure", 정관: "Authority", 편인: "Intuition", 정인: "Support" },
 
   animals: { 子: "Rat", 丑: "Ox", 寅: "Tiger", 卯: "Rabbit", 辰: "Dragon", 巳: "Snake", 午: "Horse", 未: "Sheep", 申: "Monkey", 酉: "Rooster", 戌: "Dog", 亥: "Pig" },
 
@@ -310,6 +312,13 @@ window.FT_TEXT_EN = {
     chong: "a meeting that adjusts by bumping",
     bump: "a closeness that scratches the same spot",
     plain: "a plain, steady line"
+  },
+
+  evByField: {
+    love: "Day branches {z1}·{z2}: {ev}.",
+    talk: "Day stems {g1}·{g2}: {ev}.",
+    real: "Birth animals {y1}·{y2}: {ev}.",
+    long: "Eight characters plus the 2027 year: {ev}."
   },
 
   evTpl: "Day branches {z1}·{z2} and day stems {g1}·{g2}: {ev}.",

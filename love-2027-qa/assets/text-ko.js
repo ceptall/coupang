@@ -314,6 +314,13 @@ window.FT_TEXT_KO = {
     plain: "담백하게 이어지는"
   },
 
+  evByField: {
+    love: "일지 {z1}·{z2}의 결은 {ev} 쪽입니다.",
+    talk: "일간 {g1}·{g2}의 결은 {ev} 쪽입니다.",
+    real: "띠 {y1}·{y2} 조합의 결은 {ev} 쪽입니다.",
+    long: "여덟 글자와 2027 세운을 겹쳐 보면 {ev} 결입니다."
+  },
+
   evTpl: "일지 {z1}·{z2}, 일간 {g1}·{g2}는 {ev} 결입니다.",
 
   relNote: {

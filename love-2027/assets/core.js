@@ -164,8 +164,8 @@
     P.yangRatio = chars ? yang / chars : 0.5;
     P.jae = P.pct[KE[dayEl]] || 0;
     P.gwan = P.pct[INV_KE[dayEl]] || 0;
-    P.money = clamp(round(46 + (P.jae - 20) * 1.05 + (P.strength === "strong" ? 6 : P.strength === "weak" ? -2 : 2) +
-      (P.yong === KE[dayEl] ? 10 : 0) - (P.gi === KE[dayEl] ? 7 : 0)), 36, 95);
+    P.money = clamp(round(50 + (P.jae - 20) * 1.05 + (P.strength === "strong" ? 6 : P.strength === "weak" ? -2 : 2) +
+      (P.yong === KE[dayEl] ? 10 : 0) - (P.gi === KE[dayEl] ? 7 : 0)), 42, 95);
     return P;
   }
 
@@ -301,7 +301,7 @@
     arr.forEach(function (x) {
       x.score = clamp(round(x.raw + (score - avg) * 0.75), 30, 97);
       x.lv = levelOf(x.score, "month");
-      x.adviceIdx = x.lv.idx;
+      x.adviceIdx = x.i % 3;
     });
     const sorted = arr.slice().sort(function (a, b) { return b.score - a.score || a.i - b.i; });
     const bestSet = sorted.slice(0, 3).map(function (x) { return x.i; });
@@ -363,8 +363,8 @@
     const gauge = {};
     gauge.emotion = clamp(round(50 + gRel.v * 1.25 + zDay.v * 0.5 + comp.v * 0.45 + (yearScore - 55) * 0.35), 28, 98);
     gauge.talk = clamp(round(50 + zDay.v * 1.4 + gRel.v * 0.5 + comp.v * 0.6 + (zYear.v > 0 ? 4 : 0) - (zDay.k === "xing" || zDay.k === "hai" ? 5 : 0)), 28, 98);
-    gauge.real = clamp(round(50 + (pa.money + pb.money - 120) * 0.75 + comp.v * 0.5 + gRel.v * 0.3 + (zYear.v > 0 ? 2 : 0)), 30, 97);
-    gauge.pace = clamp(round(64 - yangGap * 1.15 - (gRel.k === "chong" ? 8 : 0) - (zDay.k === "chong" ? 5 : 0) + (zDay.v > 0 ? 4 : 0) + (gRel.k === "same" ? 3 : 0)), 25, 95);
+    gauge.real = clamp(round(55 + ((pa.money + pb.money) / 2 - 60) * 0.85 + comp.v * 0.5 + gRel.v * 0.3 + (zYear.v > 0 ? 2 : 0)), 34, 97);
+    gauge.pace = clamp(round(70 - yangGap * 0.9 - (gRel.k === "chong" ? 8 : 0) - (zDay.k === "chong" ? 5 : 0) + (zDay.v > 0 ? 4 : 0) + (gRel.k === "same" ? 3 : 0)), 30, 95);
     gauge.lasting = clamp(round(48 + zDay.v * 1.5 + zYear.v * 1.05 + comp.v * 0.8 + (yearScore - 55) * 0.3 - (zDay.k === "xing" || zDay.k === "pa" || zDay.k === "hai" ? 6 : 0) + (gRel.k === "hap" ? 3 : 0)), 28, 97);
 
     const sig = {

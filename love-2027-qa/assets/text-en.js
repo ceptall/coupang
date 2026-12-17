@@ -314,6 +314,13 @@ window.FT_TEXT_EN = {
     plain: "a plain, steady line"
   },
 
+  evByField: {
+    love: "Day branches {z1}·{z2}: {ev}.",
+    talk: "Day stems {g1}·{g2}: {ev}.",
+    real: "Birth animals {y1}·{y2}: {ev}.",
+    long: "Eight characters plus the 2027 year: {ev}."
+  },
+
   evTpl: "Day branches {z1}·{z2} and day stems {g1}·{g2}: {ev}.",
 
   relNote: {
