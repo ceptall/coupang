@@ -304,7 +304,7 @@
   <div class="foot-inner">
     <div class="disclosure">
       <strong>대가성 고지</strong>
-      <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
+      <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </div>
     <p class="fine">
       상품 가격·재고·배송 조건은 쿠팡 기준이며 수시로 변동될 수 있습니다. 표시 가격은 수집 시점(<span id="footUpd">—</span>) 기준이며,
@@ -411,15 +411,15 @@
     var url = esc(it.url);
     return (
       '<article class="card">' +
-        '<a class="thumb" href="' + url + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(it.name) + ' 쿠팡에서 보기">' +
+        '<a class="thumb" href="' + url + '" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="' + esc(it.name) + ' 쿠팡에서 보기">' +
           '<span class="rank">' + esc(it.rank) + "</span>" +
           '<img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" />' +
         "</a>" +
         '<div class="card-body">' +
           '<div class="badges">' + badges + "</div>" +
-          '<h3 class="name"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(it.name) + "</a></h3>" +
+          '<h3 class="name"><a href="' + url + '" target="_blank" rel="sponsored nofollow noopener noreferrer">' + esc(it.name) + "</a></h3>" +
           '<div class="price"><strong>' + won(it.price) + "</strong><span>원</span></div>" +
-          '<a class="cta" href="' + url + '" target="_blank" rel="noopener noreferrer">쿠팡에서 보기' +
+          '<a class="cta" href="' + url + '" target="_blank" rel="sponsored nofollow noopener noreferrer">쿠팡에서 보기' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>' +
           "</a>" +
         "</div>" +
