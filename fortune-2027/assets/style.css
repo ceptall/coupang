@@ -361,6 +361,19 @@ select:focus { outline: none; border-color: rgba(217,184,120,.55); box-shadow: 0
 .foot { text-align: center; padding: 22px 4px 8px; }
 .foot p { margin: 0 0 6px; font-size: 10.8px; color: var(--ink-dim); line-height: 1.7; }
 .foot-brand { letter-spacing: .04em; }
+.foot-brand a { color: var(--gold-soft); text-decoration: none; border-bottom: 1px solid rgba(233, 211, 163, .3); }
+.foot-brand a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ---------------- 안내 · FAQ ---------------- */
+.about { margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(217, 184, 120, .14); }
+.about h2 { font-family: var(--serif); font-size: 16px; margin: 0 0 8px; color: var(--ink); }
+.about h3 { font-size: 13.5px; margin: 18px 0 8px; color: var(--gold-soft); }
+.about p { margin: 0 0 9px; font-size: 12.3px; line-height: 1.8; color: var(--ink-soft); }
+.about ul { margin: 0 0 10px; padding-left: 18px; }
+.about li { font-size: 12.2px; line-height: 1.75; color: var(--ink-soft); margin-bottom: 4px; }
+.about details { border-bottom: 1px solid rgba(255, 255, 255, .07); padding: 9px 0; }
+.about summary { font-size: 12.5px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.about details p { margin: 8px 0 0; }
 
 /* ---------------- desktop ---------------- */
 @media (min-width: 620px) {
